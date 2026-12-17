@@ -158,11 +158,22 @@
               {
                 "@type": "Offer",
                 "priceCurrency": "EUR",
+                "price": "15",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": "Épilation et restructuration des sourcils",
+                  "serviceType": "Beauté du regard"
+                }
+              },
+              {
+                "@type": "Offer",
+                "priceCurrency": "EUR",
                 "price": "50",
                 "itemOffered": {
                   "@type": "Service",
                   "name": "Browlift",
-                  "serviceType": "Beauté du regard"
+                  "serviceType": "Beauté du regard",
+                  "description": "Rehaussement des sourcils, effet lifté et discipliné."
                 }
               },
               {
@@ -175,24 +186,35 @@
                   "serviceType": "Beauté du regard",
                   "description": "Rehaussement de cils coréen avec teinture et soin profond."
                 }
-              },
+              }
+            ]
+          },
+          {
+            "@type": "OfferCatalog",
+            "name": "Maquillage semi-permanent",
+            "itemListElement": [
               {
                 "@type": "Offer",
                 "priceCurrency": "EUR",
                 "price": "300",
                 "itemOffered": {
                   "@type": "Service",
-                  "name": "Microblading, Powder Brows et Combo Brows",
+                  "name": "Microblading et Powder Brows",
                   "serviceType": "Maquillage semi-permanent",
                   "description": "Pigmentation des sourcils, poil à poil ou effet poudré."
                 }
-              }
-            ]
-          },
-          {
-            "@type": "OfferCatalog",
-            "name": "Lèvres",
-            "itemListElement": [
+              },
+              {
+                "@type": "Offer",
+                "priceCurrency": "EUR",
+                "price": "350",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": "Combo Brows",
+                  "serviceType": "Maquillage semi-permanent",
+                  "description": "Microblading et effet poudré réunis."
+                }
+              },
               {
                 "@type": "Offer",
                 "priceCurrency": "EUR",
@@ -355,7 +377,8 @@ section{padding:clamp(5rem,10vw,8.5rem) 0}
 .card{display:flex;flex-direction:column;background:var(--paper);transition:transform .5s cubic-bezier(.22,1,.36,1)}
 .card:hover{transform:translateY(-4px)}
 .card.card-txt{display:flex;flex-direction:column}
-.card.card-txt .body{justify-content:center}
+.card.card-txt .body{justify-content:flex-start}
+.card.card-txt ul{margin-top:auto}
 .card .ph{aspect-ratio:4/3;overflow:hidden;background:var(--sand)}
 .card .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.22,1,.36,1)}
 .card:hover .ph img{transform:scale(1.04)}
@@ -419,11 +442,11 @@ details[open] summary::after{transform:rotate(45deg)}
 .lnote{margin-top:2.2rem;font-size:.88rem;color:var(--muted);max-width:70ch}
 .lcta{display:flex;align-items:center;gap:2rem;flex-wrap:wrap;margin-top:2.4rem}
 
-.groups{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem 5rem;align-items:start}
+.groups{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem 4.5rem;align-items:start}
 .group h3{font-family:var(--serif);font-weight:400;font-size:1.75rem;line-height:1.2;margin:0;padding-bottom:.9rem;border-bottom:1px solid var(--ink)}
-.row{display:grid;grid-template-columns:1fr auto auto;gap:1.4rem;align-items:baseline;padding:1.05rem 0;border-bottom:1px solid var(--line)}
+.row{display:grid;grid-template-columns:1fr auto auto;gap:1.4rem;align-items:baseline;padding:1.3rem 0;border-bottom:1px solid var(--line)}
 .row .name{font-size:1rem}
-.row .name small{display:block;font-size:.84rem;color:var(--muted);margin-top:.1rem}
+.row .name small{display:block;font-size:.85rem;line-height:1.6;color:var(--muted);margin-top:.4rem;max-width:52ch}
 .row .time{font-size:.84rem;color:var(--muted);white-space:nowrap}
 .row .price{font-family:var(--serif);font-size:1.4rem;color:var(--brown);white-space:nowrap;min-width:4.6rem;text-align:right}
 .note{margin-top:2.6rem;font-size:.88rem;color:var(--muted);max-width:64ch}
@@ -514,7 +537,7 @@ footer{padding:2rem 0;border-top:1px solid var(--line)}
   .card .ph{aspect-ratio:4/3;min-height:0}
   .card .body{padding:1.5rem 1.4rem 1.8rem}
   .card h3{font-size:2rem}
-  .ttab{font-size:1.15rem;padding:1rem .3rem}
+  .ttab{font-size:1rem;line-height:1.3;padding:1rem .35rem}
   .ttab small{display:none}
   .offer{grid-template-columns:1fr}
   .offer div+div{border-left:0;border-top:1px solid var(--line)}
@@ -607,32 +630,30 @@ footer{padding:2rem 0;border-top:1px solid var(--line)}
           <span class="more">Voir les tarifs laser</span>
         </div>
       </a>
-      <a class="card rv" href="#tarifs" data-go="t-sourcils">
-        <div class="ph"><img width="644" height="1400" src="images/sourcils.jpg" alt="Sourcils structurés en cours de soin" loading="lazy" decoding="async"></div>
+      <a class="card card-txt rv" href="#tarifs" data-go="t-regard">
         <div class="body">
           <span class="tag">Sourcils &amp; cils</span>
           <h3>Beauté du regard</h3>
-          <p>Épilation, restructuration, browlift et lash lift coréen, ou pigmentation pour des sourcils dessinés durablement.</p>
+          <p>Épilation et restructuration des sourcils, browlift, lash lift coréen et teinture : un regard ouvert, discipliné et harmonieux.</p>
           <ul>
-            <li>Épilation, restructuration<b>dès 15 €</b></li>
-            <li>Browlift, Lash Lift<b>dès 50 €</b></li>
-            <li>Microblading, Combo Brows<b>dès 300 €</b></li>
+            <li>Épilation, restructuration<b>dès 9 €</b></li>
+            <li>Browlift<b>dès 50 €</b></li>
+            <li>Lash Lift coréen<b>dès 80 €</b></li>
           </ul>
           <span class="more">Voir les tarifs du regard</span>
         </div>
       </a>
-      <a class="card rv" href="#tarifs" data-go="t-levres">
-        <div class="ph"><img width="1050" height="1400" src="images/levres-1.jpg" alt="Résultat Blush Lips, lèvres teintées" loading="lazy" decoding="async"></div>
+      <a class="card card-txt rv" href="#tarifs" data-go="t-msp">
         <div class="body">
-          <span class="tag">Maquillage semi-permanent</span>
-          <h3>Lèvres</h3>
-          <p>Le Blush Lips ravive la couleur naturelle des lèvres et unifie leur teinte, pour un effet subtilement teinté.</p>
+          <span class="tag">Sourcils &amp; lèvres</span>
+          <h3>Maquillage semi-permanent</h3>
+          <p>Microblading, Powder Brows, Combo Brows et Blush Lips : une pigmentation personnalisée, choisie avec vous en consultation.</p>
           <ul>
+            <li>Microblading, Powder Brows<b>300 €</b></li>
+            <li>Combo Brows<b>350 €</b></li>
             <li>Blush Lips<b>270 €</b></li>
-            <li>Retouche 1 à 3 mois<b>70 €</b></li>
-            <li>Entretien annuel<b>170 €</b></li>
           </ul>
-          <span class="more">Voir les tarifs lèvres</span>
+          <span class="more">Voir les tarifs du maquillage</span>
         </div>
       </a>
     </div>
@@ -652,15 +673,15 @@ footer{padding:2rem 0;border-top:1px solid var(--line)}
 
     <div class="ttabs rv" role="tablist" id="ttabs">
       <button class="ttab on" role="tab" aria-selected="true" data-t="t-laser">Épilation laser<small>Séance &amp; forfaits</small></button>
-      <button class="ttab" role="tab" aria-selected="false" data-t="t-sourcils">Regard<small>Sourcils, cils &amp; pigmentation</small></button>
-      <button class="ttab" role="tab" aria-selected="false" data-t="t-levres">Lèvres<small>Blush Lips</small></button>
+      <button class="ttab" role="tab" aria-selected="false" data-t="t-regard">Beauté du regard<small>Sourcils, cils &amp; browlift</small></button>
+      <button class="ttab" role="tab" aria-selected="false" data-t="t-msp">Maquillage semi-permanent<small>Sourcils &amp; lèvres</small></button>
     </div>
 
     <!-- ---------- épilation laser ---------- -->
     <div class="tp on" id="t-laser" role="tabpanel">
       <div class="offer">
         <div><b>−10&nbsp;%</b><span>Forfait laser 8 séances</span><small>Sur chaque zone, uniquement pour l'épilation laser.</small></div>
-        <div><b>50 €</b><span>Consultation préalable</span><small>Intégralement déduite de votre première séance ou de votre forfait.</small></div>
+        <div><b>50 €</b><span>Consultation préalable</span><small>20 min pour évaluer votre peau et votre pilosité, présenter le protocole et vérifier les contre-indications. Intégralement déduite de votre première séance ou de votre forfait.</small></div>
         <div><b>F · H</b><span>Femmes &amp; hommes</span><small>Un protocole adapté à votre peau et à votre pilosité.</small></div>
       </div>
 
@@ -780,60 +801,60 @@ footer{padding:2rem 0;border-top:1px solid var(--line)}
     </div>
 
     <!-- ---------- sourcils ---------- -->
-    <div class="tp" id="t-sourcils" role="tabpanel">
+    <div class="tp" id="t-regard" role="tabpanel">
       <div class="groups">
         <div class="group">
-          <h3>Épilation &amp; teinture</h3>
-          <div class="row"><span class="name">Épilation des sourcils<small>entretien d'une ligne déjà définie</small></span><span class="time">15 min</span><span class="price">15 €</span></div>
-          <div class="row"><span class="name">Restructuration des sourcils<small>ligne redessinée selon votre visage</small></span><span class="time">20 min</span><span class="price">20 €</span></div>
-          <div class="row"><span class="name">Lèvres ou menton<small>épilation à la cire douce</small></span><span class="time">10 min</span><span class="price">9 €</span></div>
-          <div class="row"><span class="name">Teinture des cils</span><span class="time">15 min</span><span class="price">20 €</span></div>
-        </div>
-        <div class="group">
           <h3>Browlift &amp; Lash Lift</h3>
-          <div class="row"><span class="name">Browlift<small>effet lifté et discipliné</small></span><span class="time">45 min</span><span class="price">50 €</span></div>
-          <div class="row"><span class="name">Browlift &amp; restructuration</span><span class="time">50 min</span><span class="price">55 €</span></div>
-          <div class="row"><span class="name">Browlift, restructuration &amp; coloration</span><span class="time">1 h</span><span class="price">60 €</span></div>
-          <div class="row"><span class="name">Lash Lift coréen<small>rehaussement, teinture &amp; soin profond</small></span><span class="time">1 h 15</span><span class="price">80 €</span></div>
-          <div class="row"><span class="name">Lash Lift coréen &amp; Browlift</span><span class="time">1 h 30</span><span class="price">110 €</span></div>
-          <div class="row"><span class="name">Lash Lift coréen, Browlift &amp; coloration</span><span class="time">1 h 30</span><span class="price">140 €</span></div>
+          <div class="row"><span class="name">Browlift<small>Discipline les sourcils et leur donne un effet lifté, pour une ligne plus fournie et harmonieuse. Idéal pour apporter du volume et restructurer naturellement le regard. Tenue 4 à 6 semaines.</small></span><span class="time">45 min</span><span class="price">50 €</span></div>
+          <div class="row"><span class="name">Browlift &amp; restructuration<small>Le browlift associé à une restructuration personnalisée : les poils sont disciplinés pour un effet lifté, la ligne est redessinée pour mettre en valeur la forme naturelle du sourcil.</small></span><span class="time">50 min</span><span class="price">55 €</span></div>
+          <div class="row"><span class="name">Browlift, restructuration &amp; coloration<small>La prestation complète : effet lifté, ligne redéfinie et coloration qui intensifie la teinte, pour un résultat plus marqué.</small></span><span class="time">1 h</span><span class="price">60 €</span></div>
+          <div class="row"><span class="name">Lash Lift coréen, teinture &amp; soin profond<small>Un rehaussement travaillé dès la racine pour ouvrir le regard et obtenir une courbure naturelle, une teinture qui intensifie la couleur sans mascara, et un soin profond qui nourrit et assouplit les cils. Sans extensions. Tenue 6 à 8 semaines.</small></span><span class="time">1 h 15</span><span class="price">80 €</span></div>
+          <div class="row"><span class="name">Lash Lift coréen &amp; Browlift<small>Les deux techniques réunies : cils rehaussés et nourris, sourcils restructurés et disciplinés. Tenue 6 à 8 semaines pour les cils, 4 à 6 semaines pour les sourcils.</small></span><span class="time">1 h 30</span><span class="price">110 €</span></div>
+          <div class="row"><span class="name">Lash Lift coréen, Browlift &amp; coloration<small>La formule complète du regard, avec la coloration des sourcils en plus pour une ligne plus dense et mieux définie.</small></span><span class="time">1 h 30</span><span class="price">140 €</span></div>
+          <div class="row"><span class="name">Teinture des cils<small>Intensifie la couleur naturelle des cils et donne l'impression d'un regard plus marqué, sans mascara.</small></span><span class="time">15 min</span><span class="price">20 €</span></div>
         </div>
         <div class="group">
-          <h3>Pigmentation des sourcils</h3>
-          <div class="row"><span class="name">Microblading<small>poil à poil, effet naturel</small></span><span class="time">2 h</span><span class="price">300 €</span></div>
-          <div class="row"><span class="name">Powder Brows<small>effet poudré, ombrage délicat</small></span><span class="time">2 h</span><span class="price">300 €</span></div>
-          <div class="row"><span class="name">Combo Brows<small>poil à poil &amp; poudré</small></span><span class="time">2 h 15</span><span class="price">350 €</span></div>
-        </div>
-        <div class="group">
-          <h3>Retouches Powder Brows</h3>
-          <div class="row"><span class="name">Retouche 1 à 3 mois</span><span class="time">1 h</span><span class="price">80 €</span></div>
-          <div class="row"><span class="name">Retouche 6 à 8 mois</span><span class="time">1 h 15</span><span class="price">120 €</span></div>
-          <div class="row"><span class="name">Retouche 10 à 12 mois</span><span class="time">1 h 30</span><span class="price">170 €</span></div>
-          <div class="row"><span class="name">Retouche 12 à 18 mois</span><span class="time">1 h 30</span><span class="price">200 €</span></div>
-        </div>
-        <div class="group">
-          <h3>Retouches Microblading</h3>
-          <div class="row"><span class="name">Retouche 6 mois</span><span class="time">1 h</span><span class="price">120 €</span></div>
-          <div class="row"><span class="name">Retouche annuelle</span><span class="time">1 h 30</span><span class="price">200 €</span></div>
-          <div class="row"><span class="name">Retouche au-delà de 18 mois</span><span class="time">1 h 30</span><span class="price">300 €</span></div>
+          <h3>Épilation</h3>
+          <div class="row"><span class="name">Sourcils<small>Épilation à la cire pour éliminer les poils indésirables et nettoyer la ligne naturelle du sourcil. Idéal pour entretenir une forme déjà définie. Ne comprend ni restructuration ni coloration.</small></span><span class="time">15 min</span><span class="price">15 €</span></div>
+          <div class="row"><span class="name">Restructuration des sourcils<small>Analyse de la forme naturelle, définition d'une ligne adaptée à la morphologie de votre visage, épilation des poils superflus et finitions. Le regard est rééquilibré et vos traits mis en valeur.</small></span><span class="time">20 min</span><span class="price">20 €</span></div>
+          <div class="row"><span class="name">Lèvres ou menton<small>Épilation à la cire douce des petits poils de la lèvre supérieure et du menton. La peau reste nette, douce et visiblement plus lisse.</small></span><span class="time">10 min</span><span class="price">9 €</span></div>
         </div>
       </div>
-      <p class="note">Les prestations de pigmentation comprennent une consultation pour définir la forme et la teinte adaptées à votre visage. Un acompte est demandé à la réservation. Les retouches sont réservées aux clientes ayant réalisé leur première pigmentation chez Velia.</p>
+      <p class="note">Toutes ces prestations se font uniquement sur rendez-vous. En cas d'empêchement, merci de prévenir au minimum 24 heures à l'avance.</p>
       <div class="lcta"><a class="btn fill" href="https://www.planity.com/velia-31190-auterive" target="_blank" rel="noopener">Réserver sur Planity</a></div>
     </div>
 
-    <!-- ---------- lèvres ---------- -->
-    <div class="tp" id="t-levres" role="tabpanel">
+    <!-- ---------- maquillage semi-permanent ---------- -->
+    <div class="tp" id="t-msp" role="tabpanel">
       <div class="groups">
         <div class="group">
-          <h3>Pigmentation des lèvres</h3>
-          <div class="row"><span class="name">Blush Lips<small>maquillage semi-permanent</small></span><span class="time">2 h</span><span class="price">270 €</span></div>
-          <div class="row"><span class="name">Retouche 1 à 3 mois<small>après une première séance chez Velia</small></span><span class="time">1 h 30</span><span class="price">70 €</span></div>
-          <div class="row"><span class="name">Entretien annuel</span><span class="time">1 h 30</span><span class="price">170 €</span></div>
-          <div class="row"><span class="name">Reprise au-delà de 18 mois<small>nouvelle pigmentation complète</small></span><span class="time">1 h 40</span><span class="price">270 €</span></div>
+          <h3>Pigmentation</h3>
+          <div class="row"><span class="name">Microblading<small>De fins traits dessinés un à un pour imiter les poils naturels. Idéal pour combler les zones clairsemées, redéfinir la ligne des sourcils et obtenir un résultat naturel et personnalisé.</small></span><span class="time">2 h</span><span class="price">300 €</span></div>
+          <div class="row"><span class="name">Powder Brows<small>Un effet d'ombrage délicat, semblable à un maquillage poudré. Il intensifie la ligne des sourcils, apporte de la densité et donne un résultat plus défini et sophistiqué. Forme et intensité personnalisées.</small></span><span class="time">2 h</span><span class="price">300 €</span></div>
+          <div class="row"><span class="name">Combo Brows<small>Le Microblading et le Powder Brows réunis : les traits fins imitent les poils naturels, l'ombrage apporte profondeur et densité. Des sourcils redessinés, structurés et intensifiés.</small></span><span class="time">2 h 15</span><span class="price">350 €</span></div>
+          <div class="row"><span class="name">Blush Lips<small>Des pigments implantés délicatement dans les lèvres pour raviver leur couleur naturelle : teinte unifiée, irrégularités atténuées, contour redéfini et effet bonne mine, sans rouge à lèvres marqué. Première retouche recommandée 6 à 8 semaines après. Tenue 1 à 3 ans.</small></span><span class="time">2 h</span><span class="price">270 €</span></div>
+        </div>
+        <div class="group">
+          <h3>Retouches Powder Brows</h3>
+          <div class="row"><span class="name">Retouche 1 à 3 mois<small>Finalise la première pigmentation après cicatrisation : intensifie les zones où le pigment s'est moins bien fixé, uniformise la teinte et réajuste légèrement la forme.</small></span><span class="time">1 h</span><span class="price">80 €</span></div>
+          <div class="row"><span class="name">Retouche 6 à 8 mois<small>Réintensifie la couleur, ravive les zones qui se sont éclaircies et réharmonise la pigmentation pour retrouver un résultat uniforme.</small></span><span class="time">1 h 15</span><span class="price">120 €</span></div>
+          <div class="row"><span class="name">Retouche 10 à 12 mois<small>Ravive durablement une pigmentation estompée, redéfinit la ligne et retravaille les zones éclaircies.</small></span><span class="time">1 h 30</span><span class="price">170 €</span></div>
+          <div class="row"><span class="name">Retouche 12 à 18 mois<small>Renouvelle le maquillage semi-permanent : couleur ravivée, forme et ligne redéfinies, pigmentation à nouveau homogène.</small></span><span class="time">1 h 30</span><span class="price">200 €</span></div>
+        </div>
+        <div class="group">
+          <h3>Retouches Microblading</h3>
+          <div class="row"><span class="name">Retouche 6 mois<small>Réintensifie les traits qui se sont estompés et réharmonise la densité des sourcils, en respectant le tracé initial.</small></span><span class="time">1 h</span><span class="price">120 €</span></div>
+          <div class="row"><span class="name">Retouche annuelle<small>Ravive la pigmentation après un an : traits repris, forme redéfinie, résultat à nouveau net et naturel.</small></span><span class="time">1 h 30</span><span class="price">200 €</span></div>
+          <div class="row"><span class="name">Retouche au-delà de 18 mois<small>Reprise complète lorsque la pigmentation s'est largement estompée, avec un nouveau tracé si nécessaire.</small></span><span class="time">1 h 30</span><span class="price">300 €</span></div>
+        </div>
+        <div class="group">
+          <h3>Retouches Blush Lips</h3>
+          <div class="row"><span class="name">Retouche 1 à 3 mois<small>La retouche recommandée après la première séance : elle fixe la couleur, uniformise la teinte et perfectionne le contour une fois la cicatrisation terminée.</small></span><span class="time">1 h 30</span><span class="price">70 €</span></div>
+          <div class="row"><span class="name">Retouche 1 an<small>Ravive la couleur des lèvres lorsqu'elle commence à s'estomper, pour retrouver l'intensité du premier résultat.</small></span><span class="time">1 h 30</span><span class="price">170 €</span></div>
+          <div class="row"><span class="name">Reprise 18 mois<small>Une nouvelle pigmentation complète lorsque le Blush Lips date de plus de 18 mois.</small></span><span class="time">1 h 40</span><span class="price">270 €</span></div>
         </div>
       </div>
-      <p class="note">La couleur et l'intensité sont choisies avec vous, en fonction de vos lèvres et du résultat souhaité. Un acompte est demandé à la réservation.</p>
+      <p class="note">Chaque pigmentation commence par une consultation : forme, teinte et intensité sont définies avec vous. Un acompte est demandé à la réservation. Les retouches sont réservées aux clientes ayant réalisé leur première pigmentation chez Velia. Certaines contre-indications peuvent s'appliquer : contactez-nous en cas de doute avant de réserver.</p>
       <div class="lcta"><a class="btn fill" href="https://www.planity.com/velia-31190-auterive" target="_blank" rel="noopener">Réserver sur Planity</a></div>
     </div>
   </div>
