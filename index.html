@@ -451,24 +451,6 @@ details[open] summary::after{transform:rotate(45deg)}
 .row .price{font-family:var(--serif);font-size:1.4rem;color:var(--brown);white-space:nowrap;min-width:4.6rem;text-align:right}
 .note{margin-top:2.6rem;font-size:.88rem;color:var(--muted);max-width:64ch}
 
-/* ---------- galerie ---------- */
-.gallery{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:repeat(2,min(22vw,250px));gap:1rem}
-.shot{margin:0;position:relative;overflow:hidden;cursor:zoom-in;background:var(--sand)}
-.shot img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.22,1,.36,1)}
-.shot:hover img{transform:scale(1.04)}
-.shot figcaption{
-  position:absolute;left:1rem;bottom:1rem;padding:.45rem .8rem;background:rgba(240,233,222,.92);
-  font-size:.58rem;letter-spacing:.24em;text-transform:uppercase;
-}
-.g-a{grid-row:span 2}
-.g-b{grid-row:span 2}
-
-.lb{position:fixed;inset:0;z-index:500;display:none;place-items:center;padding:clamp(1rem,5vw,3.5rem);background:rgba(53,46,40,.94)}
-.lb.on{display:grid;animation:fade .3s ease}
-.lb img{max-width:100%;max-height:80vh}
-.lb-cap{color:var(--paper);text-align:center;margin-top:1.2rem;font-size:.62rem;letter-spacing:.26em;text-transform:uppercase}
-.lb-close{position:absolute;top:1.4rem;right:1.4rem;width:44px;height:44px;color:var(--paper);font-size:1.1rem}
-
 /* ---------- contact ---------- */
 .contact{background:var(--dark);color:var(--paper)}
 .contact .eyebrow{color:rgba(240,233,222,.55)}
@@ -521,9 +503,6 @@ footer{padding:2rem 0;border-top:1px solid var(--line)}
   .card{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr)}
   .card .ph{aspect-ratio:auto;min-height:100%}
   .groups{grid-template-columns:1fr}
-  .gallery{grid-template-columns:1fr 1fr;grid-template-rows:min(60vw,360px) min(40vw,240px) min(40vw,240px)}
-  .g-a{grid-column:span 2;grid-row:auto}
-  .g-b{grid-row:span 2}
 }
 @media (max-width:720px){
   html{scroll-padding-top:64px}
@@ -557,7 +536,6 @@ footer{padding:2rem 0;border-top:1px solid var(--line)}
   .lr .f::before{content:"Forfait laser 8 séances ";font-family:"Jost",sans-serif;font-size:.78rem;color:var(--muted)}
   summary{font-size:1.4rem}
 
-  .gallery{grid-template-columns:1fr 1fr;grid-template-rows:72vw 52vw 52vw;gap:.6rem}
   .foot{flex-direction:column;align-items:flex-start}
   .foot-links{margin-left:0;gap:1.2rem}
 }
@@ -582,7 +560,6 @@ footer{padding:2rem 0;border-top:1px solid var(--line)}
       <div class="nav-links" id="links">
         <a href="#prestations">Prestations</a>
         <a href="#tarifs" data-go="t-laser">Tarifs</a>
-        <a href="#galerie">Réalisations</a>
         <a href="#contact">Contact</a>
         <a class="m" href="https://www.planity.com/velia-31190-auterive" target="_blank" rel="noopener">Réserver sur Planity</a>
       </div>
@@ -860,37 +837,6 @@ footer{padding:2rem 0;border-top:1px solid var(--line)}
   </div>
 </section>
 
-<!-- ===================== GALERIE ===================== -->
-<section id="galerie" class="alt">
-  <div class="wrap">
-    <div class="head rv">
-      <div>
-        <p class="eyebrow">Réalisations</p>
-        <h2 class="serif">Le travail parle<br>de lui-même</h2>
-      </div>
-      <p class="lead">Des résultats photographiés à l'institut, sans filtre ni retouche.</p>
-    </div>
-    <div class="gallery rv">
-      <figure class="shot g-a" tabindex="0">
-        <img width="1206" height="1375" src="images/institut.jpg" alt="Polaroids de l'univers Velia et sourcil redessiné" loading="lazy" decoding="async">
-        <figcaption>L'univers Velia</figcaption>
-      </figure>
-      <figure class="shot g-b" tabindex="0">
-        <img width="644" height="1400" src="images/sourcils.jpg" alt="Sourcils structurés en cours de soin" loading="lazy" decoding="async">
-        <figcaption>Sourcils</figcaption>
-      </figure>
-      <figure class="shot" tabindex="0">
-        <img width="1050" height="1400" src="images/levres-1.jpg" alt="Résultat Blush Lips, lèvres teintées" loading="lazy" decoding="async">
-        <figcaption>Blush Lips</figcaption>
-      </figure>
-      <figure class="shot" tabindex="0">
-        <img width="1050" height="1400" src="images/levres-2.jpg" alt="Résultat Blush Lips, effet naturel" loading="lazy" decoding="async">
-        <figcaption>Blush Lips</figcaption>
-      </figure>
-    </div>
-  </div>
-</section>
-
 <!-- ===================== CONTACT ===================== -->
 <section id="contact" class="contact">
   <div class="wrap contact-grid">
@@ -930,14 +876,6 @@ footer{padding:2rem 0;border-top:1px solid var(--line)}
     <p class="foot-meta">© <span id="yr"></span> Velia · Auterive</p>
   </div>
 </footer>
-
-<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo agrandie">
-  <button class="lb-close" id="lbClose" aria-label="Fermer">✕</button>
-  <div>
-    <img id="lbImg" src="" alt="">
-    <p class="lb-cap" id="lbCap"></p>
-  </div>
-</div>
 
 <script>
 document.getElementById('yr').textContent = new Date().getFullYear();
@@ -979,43 +917,6 @@ document.getElementById('ttabs').addEventListener('click', e => {
   if (b) showTab(b.dataset.t);
 });
 document.querySelectorAll('[data-go]').forEach(a => a.addEventListener('click', () => showTab(a.dataset.go)));
-
-/* visionneuse */
-(function(){
-  const lb = document.getElementById('lb'), lbImg = document.getElementById('lbImg'),
-        lbCap = document.getElementById('lbCap'), shots = [...document.querySelectorAll('.shot')];
-  let last = null, idx = 0;
-  const open = fig => {
-    idx = shots.indexOf(fig);
-    const img = fig.querySelector('img');
-    lbImg.src = img.src; lbImg.alt = img.alt;
-    lbCap.textContent = fig.querySelector('figcaption').textContent;
-    lb.classList.add('on');
-    last = document.activeElement;
-    document.body.style.overflow = 'hidden';
-    document.getElementById('lbClose').focus();
-  };
-  const close = () => {
-    lb.classList.remove('on');
-    document.body.style.overflow = '';
-    if (last) last.focus();
-  };
-  const step = d => open(shots[(idx + d + shots.length) % shots.length]);
-  shots.forEach(f => {
-    f.addEventListener('click', () => open(f));
-    f.addEventListener('keydown', e => {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(f); }
-    });
-  });
-  document.getElementById('lbClose').onclick = close;
-  lb.addEventListener('click', e => { if (e.target === lb || e.target.parentElement === lb) close(); });
-  addEventListener('keydown', e => {
-    if (!lb.classList.contains('on')) return;
-    if (e.key === 'Escape') close();
-    if (e.key === 'ArrowRight') step(1);
-    if (e.key === 'ArrowLeft') step(-1);
-  });
-})();
 
 /* apparitions */
 const io = new IntersectionObserver(entries => {
